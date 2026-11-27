@@ -196,7 +196,11 @@ class ERPRegresionesTests(TestCase):
 
     def test_cargar_cuenta_del_libro_con_saldo_anterior(self):
         url = "/api/ventas/libreta/"
-        for invalido in ({"saldo": "50000"}, {"cliente_nombre": "Ana"}, {"cliente_nombre": "Ana", "saldo": 0}):
+        for invalido in (
+            {"saldo": "50000"},
+            {"cliente_nombre": "Ana"},
+            {"cliente_nombre": "Ana", "saldo": 0},
+        ):
             self.assertEqual(self.client.post(url, invalido, format="json").status_code, 400)
         self.client.force_authenticate(self.cashier)
         datos = {"cliente_nombre": " Ana Gómez ", "saldo": "50000"}
@@ -212,7 +216,9 @@ class ERPRegresionesTests(TestCase):
         self.assertFalse(MovimientoFinanciero.objects.exists())
         # Una sola cuenta activa por cliente.
         repetida = {"cliente_nombre": "ana gómez", "saldo": "10"}
-        self.assertEqual(self.client.post(url, repetida, format="json").status_code, 400)
+        response = self.client.post(url, repetida, format="json")
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("Ana Gómez", response.data["error"])
         # Se cobra igual que una libreta nacida de una venta.
         caja = self.abrir_caja()
         cobro = {"caja_id": caja.id, "monto": "20000"}

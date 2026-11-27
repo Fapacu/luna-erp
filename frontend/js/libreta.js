@@ -94,6 +94,14 @@ function renderTabla(lista){
 
     tabla.innerHTML = "";
 
+    if(!lista.length){
+        const mensaje = cuentas.length
+            ? "Ningún cliente coincide con la búsqueda."
+            : "Todavía no hay cuentas por cobrar. Las ventas a libreta aparecerán aquí; los clientes que ya debían en el libro se cargan con «Cargar cliente»."
+        tabla.innerHTML = `<tr class="fila-vacia"><td colspan="6">${mensaje}</td></tr>`
+        return
+    }
+
     lista.forEach(item => {
 
         tabla.innerHTML += `
@@ -403,6 +411,8 @@ async function verDetalle(id){
 
         document.getElementById("detalleProductos").innerHTML = html;
 
+        document.getElementById("detalleTotal").textContent = formatoGs(data.saldo);
+
         document.getElementById("modalDetalle").style.display = "flex";
 
     }
@@ -537,7 +547,7 @@ async function cobrar(id){
     formulario.noValidate = true
     formulario.innerHTML = `
         <div class="luna-resumen">
-            <div class="luna-dato"><span>Total comprado</span><strong>${formatoGs(cuenta.total)}</strong></div>
+            <div class="luna-dato"><span>Total de la cuenta</span><strong>${formatoGs(cuenta.total)}</strong></div>
             <div class="luna-dato"><span>Ya pagado</span><strong>${formatoGs(cuenta.pagado)}</strong></div>
             <div class="luna-dato destacado"><span>Saldo pendiente</span><strong>${formatoGs(cuenta.saldo)}</strong></div>
         </div>

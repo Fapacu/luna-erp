@@ -964,12 +964,16 @@ def _crear_cuenta_libreta(request):
 
     with transaction.atomic():
         # Misma regla que la venta por libreta: una sola cuenta activa por nombre.
-        if (
+        existente = (
             CuentaPorCobrar.objects.select_for_update()
             .filter(cliente_nombre__iexact=nombre, cancelada=False)
-            .exists()
-        ):
-            return Response({"error": f"{nombre} ya tiene una libreta activa."}, status=400)
+            .first()
+        )
+        if existente:
+            return Response(
+                {"error": f"{existente.cliente_nombre} ya tiene una libreta activa. Búscala en la lista."},
+                status=400,
+            )
         cuenta = CuentaPorCobrar.objects.create(cliente_nombre=nombre, total=saldo, saldo=saldo, pagado=0)
         MovimientoLibreta.objects.create(cuenta=cuenta, tipo="SALDO_INICIAL", monto=saldo)
         registrar_auditoria(

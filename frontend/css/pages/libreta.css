@@ -49,6 +49,13 @@
 
 }
 
+/* .btn fija display:inline-flex, que anula el atributo hidden. */
+.header-actions [hidden]{
+
+    display:none;
+
+}
+
 .header-actions{
 
     display:flex;
@@ -90,6 +97,8 @@
 
     width:300px;
 
+    max-width:100%;
+
     padding:12px 15px 12px 42px;
 
     border:1px solid #d1d5db;
@@ -121,7 +130,8 @@
 
     display:grid;
 
-    grid-template-columns:repeat(4,1fr);
+    /* Se acomodan en 4, 2 o 1 columna según el ancho, sin desbordar la página. */
+    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
 
     gap:20px;
 
@@ -130,6 +140,8 @@
 }
 
 .kpi-card{
+
+    min-width:0;
 
     display:flex;
 
@@ -319,6 +331,16 @@
 .tabla-libreta tbody tr{
 
     transition:.20s;
+
+}
+
+.tabla-libreta .fila-vacia td{
+
+    padding:32px 20px;
+
+    text-align:center;
+
+    color:#6b7280;
 
 }
 
@@ -608,5 +630,90 @@
     font-size:20px;
 
     font-weight:bold;
+
+}
+
+
+/* =====================================
+   CELULAR
+===================================== */
+
+@media (max-width:768px){
+
+    /* El botón fijo del menú (☰) ocupa la esquina superior izquierda. */
+    .page-header h1{
+
+        padding-left:56px;
+
+        min-height:45px;
+
+        display:flex;
+
+        align-items:center;
+
+        gap:8px;
+
+        font-size:24px;
+
+    }
+
+    .header-actions,
+    .search-box,
+    .search-box input{
+
+        width:100%;
+
+    }
+
+    /* KPIs en 2 columnas para que la lista de clientes quede a la vista. */
+    .grid-kpis{
+
+        grid-template-columns:repeat(2,minmax(0,1fr));
+
+        gap:12px;
+
+        margin-bottom:0;
+
+    }
+
+    .kpi-card{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:10px;
+
+        padding:14px;
+
+    }
+
+    .kpi-icon{
+
+        width:40px;
+
+        height:40px;
+
+        border-radius:12px;
+
+        font-size:18px;
+
+    }
+
+    .kpi-card span{
+
+        font-size:13px;
+
+        margin-bottom:2px;
+
+    }
+
+    .kpi-card h2{
+
+        font-size:18px;
+
+        overflow-wrap:anywhere;
+
+    }
 
 }
